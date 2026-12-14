@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Omar's Collection | Luxury Storefront</title>
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Omar's Collection">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script>
+        try {
+            if (localStorage.getItem('omar_theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+            }
+        } catch (error) {
+            console.error('Saved display preference could not be loaded.', error);
+        }
+
+        const isMobileInstallTarget = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const appManifest = document.createElement('link');
+        appManifest.rel = 'manifest';
+        appManifest.href = isMobileInstallTarget ? './manifest-mobile.json' : './manifest-desktop.json';
+        document.head.appendChild(appManifest);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-bg-strong: rgba(20, 24, 42, 0.72);
+            --glass-card: rgba(255, 255, 255, 0.14);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-highlight: rgba(255, 255, 255, 0.45);
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.75);
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.45);
+            --gold: #fbbf24;
+            --price-color: #fbbf24;
+            --accent-text: #7dd3fc;
+            --payment-text: #bae6fd;
+            --danger: #fb7185;
+            --success: #34d399;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0f19;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Liquid Ambient Background */
+        .liquid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at top left, #1e1b4b, #090d16 70%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.75;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 480px;
+            height: 480px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 520px;
+            height: 520px;
+            background: linear-gradient(135deg, #0ea5e9, #10b981);
+            bottom: -140px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 360px;
+            height: 360px;
+            background: linear-gradient(135deg, #f59e0b, #8b5cf6);
+            top: 40%;
+            left: 42%;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(45px, -35px) scale(1.08);
+            }
+
+            100% {
+                transform: translate(-35px, 45px) scale(0.95);
+            }
+        }
+
+        /* Reusable Liquid Glass Surfaces */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 1px var(--glass-highlight);
+        }
+
+        .glass-dark {
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 1px var(--glass-highlight);
+        }
+
+        /* Navigation Bar */
+        header {
+            position: sticky;
+            top: 16px;
+            z-index: 50;
+            max-width: 1240px;
+            margin: 16px auto 0;
+            padding: 14px 24px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #090d16;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 380px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            outline: none;
+            font-size: 0.92rem;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            border: none;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 26px rgba(56, 189, 248, 0.55);
+            filter: brightness(1.06);
+        }
+
+        .btn-danger {
+            background: rgba(251, 113, 133, 0.22);
+            border-color: rgba(251, 113, 133, 0.45);
+            color: #fecdd3;
+        }
+
+        .btn-danger:hover {
+            background: rgba(251, 113, 133, 0.38);
+        }
+
+        .badge-count {
+            background: #fbbf24;
+            color: #090d16;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1240px;
+            margin: 28px auto 80px;
+            padding: 0 20px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            border-radius: 28px;
+            padding: 48px 40px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.12;
+            max-width: 680px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 560px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Filter Pills */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .pill.active,
+        .pill:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 8px;
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7dd3fc;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--price-color);
+        }
+
+        /* Modals & Drawers */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 17, 0.68);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 26px;
+            padding: 28px;
+            position: relative;
+            animation: popIn 0.25s ease;
+        }
+
+        .modal-lg {
+            max-width: 960px;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group select option {
+            background: #14182a;
+            color: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Cart Items */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.07);
+            margin-bottom: 10px;
+        }
+
+        .cart-item img {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* Payment Box on Checkout */
+        .payment-box {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            margin-bottom: 18px;
+        }
+
+        .payment-box h4 {
+            color: #7dd3fc;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .payment-box p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        /* Admin Dashboard Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 780px) {
+            .contact-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                margin: 10px 12px 0;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .hero {
+                padding: 32px 24px;
+            }
+        }
+
+        .admin-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.07);
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        .status-paid {
+            background: rgba(52, 211, 153, 0.2);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--accent);
+            color: #fff;
+            font-weight: 600;
+            z-index: 200;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .install-help {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 32px;
+            padding: 24px;
+            border-radius: 24px;
+        }
+
+        .contact-section p {
+            margin-top: 6px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+        }
+
+        #contactSection[hidden] {
+            display: none;
+        }
+
+        #installAppButton[hidden] {
+            display: none;
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-bg-strong: rgba(255, 255, 255, 0.96);
+            --glass-card: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(30, 41, 59, 0.16);
+            --glass-highlight: rgba(255, 255, 255, 0.92);
+            --text-main: #172033;
+            --text-muted: #526074;
+            --accent: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.2);
+            --price-color: #8a5b00;
+            --accent-text: #075985;
+            --payment-text: #0c4a6e;
+        }
+
+        html[data-theme="light"] body {
+            background: #f3f6fb;
+        }
+
+        html[data-theme="light"] .liquid-bg {
+            background: radial-gradient(circle at top left, #dbeafe, #f8fafc 70%);
+        }
+
+        html[data-theme="light"] .orb {
+            opacity: 0.28;
+        }
+
+        html[data-theme="light"] .glass,
+        html[data-theme="light"] .glass-dark {
+            box-shadow: 0 12px 36px rgba(30, 41, 59, 0.12), inset 0 1px 1px var(--glass-highlight);
+        }
+
+        html[data-theme="light"] .btn {
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .btn:hover {
+            background: #fff;
+        }
+
+        html[data-theme="light"] .btn-primary,
+        html[data-theme="light"] .btn-primary:hover,
+        html[data-theme="light"] .tab-btn.active {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #fff;
+        }
+
+        html[data-theme="light"] .btn-danger {
+            background: rgba(251, 113, 133, 0.14);
+            border-color: rgba(190, 18, 60, 0.32);
+            color: #9f1239;
+        }
+
+        html[data-theme="light"] .search-box input,
+        html[data-theme="light"] .form-group input,
+        html[data-theme="light"] .form-group textarea,
+        html[data-theme="light"] .form-group select {
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .search-box input::placeholder {
+            color: #64748b;
+        }
+
+        html[data-theme="light"] .form-group select option {
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .hero-tag {
+            color: var(--accent-text);
+        }
+
+        html[data-theme="light"] .pill.active,
+        html[data-theme="light"] .pill.active:hover {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #fff;
+        }
+
+        html[data-theme="light"] .pill:hover {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .product-cat,
+        html[data-theme="light"] .payment-box h4 {
+            color: var(--accent-text);
+        }
+
+        html[data-theme="light"] .product-footer {
+            border-top-color: var(--glass-border);
+        }
+
+        html[data-theme="light"] .product-img {
+            background: #e2e8f0;
+        }
+
+        html[data-theme="light"] .overlay {
+            background: rgba(15, 23, 42, 0.38);
+        }
+
+        html[data-theme="light"] .close-btn,
+        html[data-theme="light"] .qty-btn {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .cart-item,
+        html[data-theme="light"] .admin-list-item {
+            background: rgba(226, 232, 240, 0.68);
+        }
+
+        html[data-theme="light"] .payment-box {
+            background: rgba(14, 165, 233, 0.08);
+            border-color: rgba(2, 132, 199, 0.28);
+        }
+
+        html[data-theme="light"] .tab-btn {
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--text-muted);
+        }
+
+        html[data-theme="light"] .status-pending {
+            color: #854d0e;
+        }
+
+        html[data-theme="light"] .status-paid {
+            color: #166534;
+        }
+
+        html[data-theme="light"] .toast {
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-main);
+            box-shadow: 0 12px 30px rgba(30, 41, 59, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Liquid Glass Background Orbs -->
+    <div class="liquid-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating Glass Header -->
+    <header class="glass">
+        <div class="brand" onclick="filterCategory('All')">
+            <div class="brand-badge">OC</div>
+            <span>Omar's Collection</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search luxury pieces, watches, fashion..."
+                oninput="renderProducts()">
+        </div>
+
+        <div class="nav-actions">
+            <button class="btn" id="installAppButton" onclick="installApp()">
+                ⬇ Install App
+            </button>
+            <button class="btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch to light mode"
+                aria-pressed="false">☀ Light mode</button>
+            <button class="btn" onclick="openCart()">
+                🛒 Cart <span class="badge-count" id="cartCount">0</span>
+            </button>
+            <button class="btn btn-primary" onclick="openAdminAccess()">
+                🔐 Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Storefront -->
+    <main>
+        <section class="hero glass">
+            <span class="hero-tag">Curated Luxury & Essentials</span>
+            <h1>Elevate Your Style with Omar's Collection</h1>
+            <p>Discover handpicked fashion, timepieces, and signature accessories. Add your favorites to cart and
+                complete your purchase seamlessly.</p>
+            <div>
+                <button class="btn btn-primary"
+                    onclick="document.getElementById('storeGrid').scrollIntoView({behavior:'smooth'})">
+                    Explore Collection ↓
+                </button>
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <div class="filters" id="categoryFilters"></div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="storeGrid"></div>
+
+        <section class="contact-section glass" id="contactSection" aria-labelledby="contactHeading" hidden>
+            <div>
+                <h2 id="contactHeading">Connect with us</h2>
+                <p>Have questions? Get in touch using one of the options below.</p>
+            </div>
+            <div class="contact-links" id="contactLinks"></div>
+        </section>
+    </main>
+
+    <!-- 1. Shopping Cart & Checkout Modal -->
+    <div class="overlay" id="cartModal">
+        <div class="modal glass-dark">
+            <div class="modal-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+            </div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div id="cartSummary" style="margin-top: 16px; display: none;">
+                <div
+                    style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:800; margin-bottom:16px;">
+                    <span>Total Amount:</span>
+                    <span class="price" id="cartTotal">GH₵0.00</span>
+                </div>
+
+                <!-- Payment Details Set By Omar in Admin -->
+                <div class="payment-box" id="checkoutPaymentInfo"></div>
+
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Your Full Name</label>
+                        <input type="text" id="custName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number / WhatsApp</label>
+                        <input type="text" id="custPhone" required placeholder="e.g. +233 24 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <input type="text" id="custAddress" required placeholder="City, Street, House/Landmark">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Reference / Transaction ID</label>
+                        <input type="text" id="custTxRef" required
+                            placeholder="Paste transaction ID after sending payment">
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width:100%; justify-content:center; padding:14px;">
+                        Confirm Payment & Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admin First-Time Setup / Login Modal -->
+    <div class="overlay" id="authModal">
+        <div class="modal glass-dark">
+            <div class="modal-header">
+                <h3 id="authTitle">Admin Access</h3>
+                <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+            </div>
+            <p id="authSubtitle" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;"></p>
+
+            <form onsubmit="handleAdminAuth(event)">
+                <div class="form-group">
+                    <label>Owner Username or Email</label>
+                    <input type="text" id="adminUserInput" required placeholder="e.g. omar@collection.com">
+                </div>
+                <div class="form-group">
+                    <label>Admin Password</label>
+                    <input type="password" id="adminPassInput" required placeholder="Enter strong password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="authSubmitBtn"
+                    style="width:100%; justify-content:center; padding:13px;">
+                    Continue
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App installation help -->
+    <div class="overlay" id="installHelpModal">
+        <div class="modal glass-dark">
+            <div class="modal-header">
+                <h3>Install Omar's Collection</h3>
+                <button class="close-btn" onclick="closeModal('installHelpModal')">✕</button>
+            </div>
+            <p class="install-help" id="installHelpText"></p>
+        </div>
+    </div>
+
+    <!-- 3. Admin Dashboard Modal -->
+    <div class="overlay" id="adminDashboardModal">
+        <div class="modal modal-lg glass-dark">
+            <div class="modal-header">
+                <div>
+                    <h3>Omar's Admin Dashboard</h3>
+                    <span style="font-size:0.8rem; color:var(--accent-text);" id="loggedInAdminLabel"></span>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
+                    <button class="close-btn" onclick="closeModal('adminDashboardModal')">✕</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('productsTab', this)">📦 Manage Products</button>
+                <button class="tab-btn" onclick="switchAdminTab('paymentTab', this)">💳 Payment Details</button>
+                <button class="tab-btn" onclick="switchAdminTab('ordersTab', this)">🧾 Customer Orders</button>
+            </div>
+
+            <!-- TAB 1: Upload & Manage Products -->
+            <div id="productsTab" class="admin-tab-content">
+                <div class="admin-grid">
+                    <form onsubmit="addProduct(event)" class="glass" style="padding:20px; border-radius:20px;">
+                        <h4 style="margin-bottom:14px;">Upload New Product</h4>
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="prodName" required placeholder="e.g. Royal Chronograph Watch">
+                        </div>
+                        <div class="form-group">
+                            <label>Price (GH₵)</label>
+                            <input type="number" step="0.01" id="prodPrice" required placeholder="e.g. 149.99">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="prodCategory" required placeholder="e.g. Watches, Fashion, Footwear">
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Product Photo (from Device)</label>
+                            <input type="file" id="prodImageFile" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label>Or Paste Image URL (Optional)</label>
+                            <input type="url" id="prodImageUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="prodDesc" rows="2" required placeholder="Short product details..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                            + Publish Product to Store
+                        </button>
+                    </form>
+
+                    <div>
+                        <h4 style="margin-bottom:14px;">Store Inventory</h4>
+                        <div id="adminProductList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Configure Owner Payment Details -->
+            <div id="paymentTab" class="admin-tab-content" style="display:none;">
+                <form onsubmit="savePaymentSettings(event)" class="glass"
+                    style="padding:22px; border-radius:20px; max-width:600px;">
+                    <h4 style="margin-bottom:8px;">Customer Payment Destination</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:18px;">
+                        Customers will see these exact account details when checking out so they can send payments
+                        directly to you.
+                    </p>
+                    <div class="form-group">
+                        <label>Account Holder / Business Name</label>
+                        <input type="text" id="payAccountName" required placeholder="e.g. Omar's Collection Enterprise">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Money Provider & Number</label>
+                        <input type="text" id="payMomo" required placeholder="e.g. MTN MoMo: 024 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label>Bank Name & Account Number</label>
+                        <input type="text" id="payBank" placeholder="e.g. Ecobank - 1441002345678">
+                    </div>
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <input type="text" id="payCurrency" required placeholder="e.g. GH₵ or GHS">
+                    </div>
+                    <div class="form-group">
+                        <label>Extra Payment Instructions for Customers</label>
+                        <textarea id="payInstructions" rows="2"
+                            placeholder="e.g. Use your full name as payment reference."></textarea>
+                    </div>
+                    <h4 style="margin:22px 0 8px;">Customer Contact Information</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:18px;">
+                        These optional details will appear publicly on the storefront.
+                    </p>
+                    <div class="form-group">
+                        <label>WhatsApp Group Invite Link (HTTPS)</label>
+                        <input type="url" id="payWhatsappGroup" placeholder="https://chat.whatsapp.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Contact Number (include country code)</label>
+                        <input type="tel" id="payContactPhone" placeholder="e.g. +233 24 123 4567"
+                            pattern="[+0-9 ()-]{7,20}" title="Enter a phone number with country code.">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="payContactEmail" placeholder="e.g. hello@example.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Payment & Contact Details</button>
+                </form>
+            </div>
+
+            <!-- TAB 3: View Orders -->
+            <div id="ordersTab" class="admin-tab-content" style="display:none;">
+                <h4 style="margin-bottom:14px;">Customer Orders</h4>
+                <div id="adminOrdersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let deferredInstallPrompt = null;
+
+        function syncThemeButton() {
+            const isLightMode = document.documentElement.dataset.theme === 'light';
+            const themeButton = document.getElementById('themeToggle');
+            themeButton.textContent = isLightMode ? '🌙 Dark mode' : '☀ Light mode';
+            themeButton.setAttribute('aria-label', `Switch to ${isLightMode ? 'dark' : 'light'} mode`);
+            themeButton.setAttribute('aria-pressed', String(isLightMode));
+            document.querySelector('meta[name="theme-color"]').content = isLightMode ? '#f3f6fb' : '#0b0f19';
+        }
+
+        function toggleTheme() {
+            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = nextTheme;
+            localStorage.setItem('omar_theme', nextTheme);
+            syncThemeButton();
+        }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('installAppButton').hidden = true;
+            deferredInstallPrompt = null;
+        });
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                const installPrompt = deferredInstallPrompt;
+                deferredInstallPrompt = null;
+                await installPrompt.prompt();
+                const choice = await installPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    document.getElementById('installAppButton').hidden = true;
+                }
+                return;
+            }
+
+            const help = document.getElementById('installHelpText');
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (!window.isSecureContext) {
+                help.textContent = 'App installation requires this store to be hosted on a secure HTTPS website. Open the store from its HTTPS address, then try again.';
+            } else if (isIOS) {
+                help.textContent = 'In Safari, tap Share, then choose “Add to Home Screen”. Open it from your Home Screen for the app experience.';
+            } else if (/Android/i.test(navigator.userAgent)) {
+                help.textContent = 'Open your browser menu and choose “Install app” or “Add to Home screen”.';
+            } else {
+                help.textContent = 'Open this page in a browser that supports app installation (such as Chrome or Edge), then use the install icon in the address bar or choose “Install app” from the browser menu.';
+            }
+            document.getElementById('installHelpModal').classList.add('open');
+        }
+
+        if ('serviceWorker' in navigator && window.isSecureContext) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .catch((error) => console.error('App offline support could not be enabled.', error));
+            });
+        }
+
+        if (window.matchMedia('(display-mode: standalone)').matches
+            || window.matchMedia('(display-mode: fullscreen)').matches
+            || navigator.standalone === true) {
+            document.getElementById('installAppButton').hidden = true;
+        }
+
+        syncThemeButton();
+
+        // --- DEFAULT INITIAL DATA ---
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Aether Liquid Glass Watch",
+                price: 185.00,
+                category: "Watches",
+                desc: "Sapphire-coated automatic timepiece with midnight sapphire dial.",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Noir Signature Leather Jacket",
+                price: 240.00,
+                category: "Fashion",
+                desc: "Tailored full-grain matte black leather jacket with brushed silver hardware.",
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Aura Polarized Aviators",
+                price: 95.00,
+                category: "Accessories",
+                desc: "Lightweight titanium frames with gradient ocean-tinted polarized lenses.",
+                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Velocity Minimalist Runners",
+                price: 130.00,
+                category: "Footwear",
+                desc: "Breathable knit upper paired with cloud-cushion translucent soles.",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        const defaultPaymentSettings = {
+            accountName: "Omar's Collection",
+            momo: "MTN MoMo: 024 000 0000",
+            bank: "Standard Bank - Acc: 0123456789",
+            currency: "GH₵",
+            instructions: "Send exact total above and enter your Transaction ID below to confirm your order.",
+            whatsappGroup: "",
+            contactPhone: "",
+            contactEmail: ""
+        };
+
+        // --- STATE MANAGEMENT (LocalStorage) ---
+        let products = JSON.parse(localStorage.getItem('omar_products')) || defaultProducts;
+        let paymentSettings = {
+            ...defaultPaymentSettings,
+            ...(JSON.parse(localStorage.getItem('omar_payment')) || {})
+        };
+        if (!paymentSettings.currency || paymentSettings.currency === '$') {
+            paymentSettings.currency = 'GH₵';
+        }
+        let orders = JSON.parse(localStorage.getItem('omar_orders')) || [];
+        let adminCreds = JSON.parse(localStorage.getItem('omar_admin_creds')) || null;
+        let isAdminLoggedIn = sessionStorage.getItem('omar_admin_session') === 'true';
+        let cart = [];
+        let selectedCategory = 'All';
+
+        function saveData() {
+            localStorage.setItem('omar_products', JSON.stringify(products));
+            localStorage.setItem('omar_payment', JSON.stringify(paymentSettings));
+            localStorage.setItem('omar_orders', JSON.stringify(orders));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3200);
+        }
+
+        // --- STOREFRONT RENDERING ---
+        function renderCategories() {
+            const cats = ['All', ...new Set(products.map(p => p.category))];
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = cats.map(c => `
+        <button class="pill ${selectedCategory === c ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>
+      `).join('');
+        }
+
+        function filterCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderContactInfo() {
+            const section = document.getElementById('contactSection');
+            const links = document.getElementById('contactLinks');
+            links.replaceChildren();
+
+            const groupUrl = getHttpsUrl(paymentSettings.whatsappGroup);
+            if (groupUrl) {
+                const groupLink = document.createElement('a');
+                groupLink.className = 'btn btn-primary';
+                groupLink.href = groupUrl;
+                groupLink.target = '_blank';
+                groupLink.rel = 'noopener noreferrer';
+                groupLink.textContent = 'Join WhatsApp Group';
+                links.appendChild(groupLink);
+            }
+
+            const phone = (paymentSettings.contactPhone || '').trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length >= 7 && phoneDigits.length <= 15) {
+                const whatsappLink = document.createElement('a');
+                whatsappLink.className = 'btn';
+                whatsappLink.href = `https://wa.me/${phoneDigits}`;
+                whatsappLink.target = '_blank';
+                whatsappLink.rel = 'noopener noreferrer';
+                whatsappLink.textContent = `WhatsApp ${phone}`;
+                links.appendChild(whatsappLink);
+            }
+
+            const email = (paymentSettings.contactEmail || '').trim();
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                const emailLink = document.createElement('a');
+                emailLink.className = 'btn';
+                emailLink.href = `mailto:${email}`;
+                emailLink.textContent = `Email ${email}`;
+                links.appendChild(emailLink);
+            }
+
+            section.hidden = links.childElementCount === 0;
+        }
+
+        function getHttpsUrl(value) {
+            if (!value) {
+                return '';
+            }
+
+            try {
+                const url = new URL(value);
+                if (url.protocol === 'https:' && url.hostname.toLowerCase() === 'chat.whatsapp.com') {
+                    return url.href;
+                }
+                console.warn('Saved WhatsApp group link is not a secure WhatsApp invite and was not displayed.');
+            } catch (error) {
+                console.warn('Saved WhatsApp group link is invalid and was not displayed.', error);
+                return '';
+            }
+            return '';
+        }
+
+        function renderProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('storeGrid');
+            const filtered = products.filter(p => {
+                const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
+                const matchText = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:40px;">No products match your search.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+        <div class="product-card glass">
+          <img src="${p.image}" alt="${p.name}" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=60'">
+          <div class="product-body">
+            <span class="product-cat">${p.category}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-footer">
+              <span class="price">${paymentSettings.currency}${Number(p.price).toFixed(2)}</span>
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">+ Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        // --- CART & CHECKOUT ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartBadge();
+            showToast(`Added "${product.name}" to cart`);
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartBadge();
+            openCart();
+        }
+
+        function openCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const summary = document.getElementById('cartSummary');
+
+            if (!cart.length) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px;">Your cart is currently empty.</p>`;
+                summary.style.display = 'none';
+            } else {
+                container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:0.95rem;">${item.name}</div>
+              <div style="color:var(--price-color); font-weight:700; font-size:0.88rem;">${paymentSettings.currency}${(item.price * item.qty).toFixed(2)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join('');
+
+                const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                document.getElementById('cartTotal').textContent = `${paymentSettings.currency}${total.toFixed(2)}`;
+
+                // Populate Omar's Admin Payment Details
+                document.getElementById('checkoutPaymentInfo').innerHTML = `
+          <h4>💳 Make Payment To:</h4>
+          <p><strong>Account Name:</strong> ${paymentSettings.accountName}</p>
+          <p><strong>Mobile Money:</strong> ${paymentSettings.momo}</p>
+          ${paymentSettings.bank ? `<p><strong>Bank Details:</strong> ${paymentSettings.bank}</p>` : ''}
+          <p style="margin-top:6px; font-size:0.82rem; color:var(--payment-text);">${paymentSettings.instructions}</p>
+        `;
+
+                summary.style.display = 'block';
+            }
+            document.getElementById('cartModal').classList.add('open');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const newOrder = {
+                id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+                customer: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                address: document.getElementById('custAddress').value,
+                txRef: document.getElementById('custTxRef').value,
+                items: cart.map(i => `${i.name} (x${i.qty})`).join(', '),
+                total: `${paymentSettings.currency}${total.toFixed(2)}`,
+                status: 'Pending Verification',
+                date: new Date().toLocaleString()
+            };
+
+            orders.unshift(newOrder);
+            saveData();
+            cart = [];
+            updateCartBadge();
+            e.target.reset();
+            closeModal('cartModal');
+            showToast(`Order ${newOrder.id} placed! Omar will verify your payment shortly.`);
+        }
+
+        // --- ADMIN FIRST-TIME SETUP & AUTHENTICATION ---
+        function openAdminAccess() {
+            if (isAdminLoggedIn) {
+                openDashboard();
+                return;
+            }
+
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const btn = document.getElementById('authSubmitBtn');
+
+            if (!adminCreds) {
+                title.textContent = "First-Time Admin Setup";
+                subtitle.textContent = "Welcome Omar! Create your permanent admin username and password to lock and manage your dashboard.";
+                btn.textContent = "Create Admin Account & Enter";
+            } else {
+                title.textContent = "Admin Login";
+                subtitle.textContent = "Enter your saved owner credentials to access Omar's Collection dashboard.";
+                btn.textContent = "Unlock Dashboard";
+            }
+
+            document.getElementById('adminUserInput').value = '';
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('authModal').classList.add('open');
+        }
+
+        function handleAdminAuth(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUserInput').value.trim();
+            const pass = document.getElementById('adminPassInput').value;
+
+            if (!adminCreds) {
+                // Save first-time credentials permanently
+                adminCreds = { user, pass };
+                localStorage.setItem('omar_admin_creds', JSON.stringify(adminCreds));
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('omar_admin_session', 'true');
+                closeModal('authModal');
+                showToast("Admin credentials saved! Welcome to your dashboard.");
+                openDashboard();
+            } else {
+                // Verify credentials
+                if (user === adminCreds.user && pass === adminCreds.pass) {
+                    isAdminLoggedIn = true;
+                    sessionStorage.setItem('omar_admin_session', 'true');
+                    closeModal('authModal');
+                    openDashboard();
+                } else {
+                    showToast("❌ Incorrect username or password.");
+                }
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('omar_admin_session');
+            closeModal('adminDashboardModal');
+            showToast("Logged out of Admin Dashboard.");
+        }
+
+        // --- ADMIN DASHBOARD FUNCTIONS ---
+        function openDashboard() {
+            document.getElementById('loggedInAdminLabel').textContent = `Signed in as: ${adminCreds.user}`;
+            // Load current payment settings into form
+            document.getElementById('payAccountName').value = paymentSettings.accountName;
+            document.getElementById('payMomo').value = paymentSettings.momo;
+            document.getElementById('payBank').value = paymentSettings.bank;
+            document.getElementById('payCurrency').value = paymentSettings.currency;
+            document.getElementById('payInstructions').value = paymentSettings.instructions;
+            document.getElementById('payWhatsappGroup').value = paymentSettings.whatsappGroup || '';
+            document.getElementById('payContactPhone').value = paymentSettings.contactPhone || '';
+            document.getElementById('payContactEmail').value = paymentSettings.contactEmail || '';
+
+            renderAdminProducts();
+            renderAdminOrders();
+            document.getElementById('adminDashboardModal').classList.add('open');
+        }
+
+        function switchAdminTab(tabId, btnEl) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btnEl.classList.add('active');
+        }
+
+        function addProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('prodName').value;
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const category = document.getElementById('prodCategory').value.trim();
+            const desc = document.getElementById('prodDesc').value;
+            const urlInput = document.getElementById('prodImageUrl').value.trim();
+            const fileInput = document.getElementById('prodImageFile').files[0];
+
+            const finalizeAdd = (imgData) => {
+                products.unshift({
+                    id: Date.now(),
+                    name,
+                    price,
+                    category,
+                    desc,
+                    image: imgData || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+                });
+                saveData();
+                renderCategories();
+                renderProducts();
+                renderAdminProducts();
+                e.target.reset();
+                showToast(`Published "${name}" to storefront!`);
+            };
+
+            if (fileInput) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    finalizeAdd(event.target.result);
+                };
+                reader.readAsDataURL(fileInput);
+            } else {
+                finalizeAdd(urlInput);
+            }
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveData();
+            renderCategories();
+            renderProducts();
+            renderAdminProducts();
+            showToast("Product removed.");
+        }
+
+        function editPrice(id) {
+            const product = products.find(p => p.id === id);
+            const newPrice = prompt(`Enter new price for ${product.name}:`, product.price);
+            if (newPrice !== null && !isNaN(parseFloat(newPrice))) {
+                product.price = parseFloat(newPrice);
+                saveData();
+                renderProducts();
+                renderAdminProducts();
+                showToast("Price updated!");
+            }
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = products.map(p => `
+        <div class="admin-list-item">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${p.image}" style="width:46px; height:46px; border-radius:10px; object-fit:cover;">
+            <div>
+              <div style="font-weight:700; font-size:0.92rem;">${p.name}</div>
+              <div style="color:var(--price-color); font-size:0.85rem; font-weight:700;">${paymentSettings.currency}${Number(p.price).toFixed(2)} • ${p.category}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" style="padding:6px 10px; font-size:0.8rem;" onclick="editPrice(${p.id})">Edit GH₵</button>
+            <button class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function savePaymentSettings(e) {
+            e.preventDefault();
+            const whatsappGroup = document.getElementById('payWhatsappGroup').value.trim();
+            if (whatsappGroup && !getHttpsUrl(whatsappGroup)) {
+                showToast("Enter a valid HTTPS WhatsApp group invite link.");
+                return;
+            }
+
+            paymentSettings = {
+                accountName: document.getElementById('payAccountName').value,
+                momo: document.getElementById('payMomo').value,
+                bank: document.getElementById('payBank').value,
+                currency: document.getElementById('payCurrency').value,
+                instructions: document.getElementById('payInstructions').value,
+                whatsappGroup,
+                contactPhone: document.getElementById('payContactPhone').value.trim(),
+                contactEmail: document.getElementById('payContactEmail').value.trim()
+            };
+            saveData();
+            renderProducts();
+            renderAdminProducts();
+            renderContactInfo();
+            showToast("Payment and contact details updated for all customers!");
+        }
+
+        function toggleOrderStatus(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = order.status === 'Pending Verification' ? 'Paid & Confirmed' : 'Pending Verification';
+                saveData();
+                renderAdminOrders();
+            }
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('adminOrdersList');
+            if (!orders.length) {
+                list.innerHTML = `<p style="color:var(--text-muted);">No customer orders yet.</p>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => `
+        <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+            <strong>${o.id} — ${o.customer} (${o.phone})</strong>
+            <span class="status-badge ${o.status === 'Paid & Confirmed' ? 'status-paid' : 'status-pending'}">${o.status}</span>
+          </div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Items: ${o.items}</div>
+          <div style="font-size:0.85rem;">Total: <strong style="color:var(--price-color);">${o.total}</strong> | Tx Ref: <strong>${o.txRef}</strong></div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Address: ${o.address} • ${o.date}</div>
+          <button class="btn" style="padding:6px 12px; font-size:0.8rem; margin-top:6px;" onclick="toggleOrderStatus('${o.id}')">
+            Mark as ${o.status === 'Pending Verification' ? 'Paid & Confirmed' : 'Pending'}
+          </button>
+        </div>
+      `).join('');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        // Initialize Storefront
+        renderCategories();
+        renderProducts();
+        renderContactInfo();
+    </script>
+</body>
+
+</html>
